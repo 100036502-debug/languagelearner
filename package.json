@@ -1,0 +1,33 @@
+{
+  "name": "wordwild",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/start.mjs dev",
+    "start": "node scripts/start.mjs dev",
+    "build": "node scripts/start.mjs build",
+    "preview": "node scripts/serve.mjs --dist",
+    "test": "node --test",
+    "validate": "node scripts/validate.mjs",
+    "framework:build": "npm run typecheck && node scripts/start.mjs build --framework",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "optionalDependencies": {
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1",
+    "vite": "^7.1.2",
+    "@vitejs/plugin-react": "^5.0.2",
+    "typescript": "^5.9.2",
+    "@types/react": "^19.1.10",
+    "@types/react-dom": "^19.1.7",
+    "framer-motion": "^12.23.12",
+    "zustand": "^5.0.8",
+    "tailwindcss": "^4.1.12",
+    "@tailwindcss/vite": "^4.1.12",
+    "zod": "^4.1.1"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "defaultCourse": "en-es",
+  "courses": [
+    { "id": "en-es", "sourceLanguage": "English", "targetLanguage": "Spanish", "flag": "🇪🇸", "file": null }
+  ]
+}
