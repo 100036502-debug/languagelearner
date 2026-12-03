@@ -25,3 +25,555 @@
 .loading-screen{min-height:100dvh;display:grid;place-content:center;justify-items:center;gap:11px;color:var(--accent);font-size:14px;font-weight:800}.loading-screen>div{width:144px;height:7px;border-radius:10px;background:linear-gradient(105deg,var(--surface-2),var(--surface-3),var(--surface-2));background-size:240% 100%;animation:shimmer 1.3s ease-in-out infinite}.loading-screen img{border-radius:13px;box-shadow:0 4px var(--accent-line)}@keyframes shimmer{to{background-position:-100% 0}}.score-table{width:min(100%,425px);border:1px solid var(--line);border-radius:13px;background:var(--surface);color:var(--muted);text-align:left;padding:10px 13px;font-size:13px}.score-table summary{cursor:pointer;font-weight:820;color:var(--accent)}.score-table table{border-collapse:collapse;width:100%;margin:10px 0 3px}.score-table caption{text-align:left;font-weight:820;text-transform:capitalize;color:var(--text);padding-bottom:4px}.score-table :is(td,th){padding:5px 6px;border-bottom:1px solid var(--line-soft);text-align:left}.score-table th{color:var(--text)}
 .mascot img.mascot-outfit{inset:0;transform:none;pointer-events:none}.mascot-note{position:absolute;right:16%;top:16%;color:var(--accent);font-weight:900;font-size:clamp(12px,2vw,23px);transform:rotate(12deg);text-shadow:0 2px var(--surface);animation:think 3s ease-in-out infinite}.mascot.celebrating .mascot-note{color:var(--gold);top:5%;right:12%}.mascot.sleeping .mascot-note{right:9%;top:9%;font-size:14px}.heart-timer{font-variant-numeric:tabular-nums}
 .trail-buddy{grid-template-columns:minmax(0,1fr)}.accuracy-chart{width:100%;height:77px;border:1px solid var(--line-soft);border-radius:10px;background:var(--surface-2);fill:var(--accent)}.accuracy-chart .accuracy-grid{stroke:var(--line);stroke-width:1;fill:none}.accuracy-chart polyline{fill:none;stroke:var(--accent);stroke-linecap:round;stroke-linejoin:round;stroke-width:2}
+/* ============================================================================
+   Wordwild, second edition.
+   A field guide on paper: ink on cream, one terracotta accent, hairline rules,
+   serif display type, no gradients, no glow, no glass. Appended last so it
+   wins over the first-edition rules above.
+   ========================================================================= */
+
+:root, :root[data-theme="light"] {
+  color-scheme: light;
+  --paper: #f6f1e7;
+  --bg: #f6f1e7;
+  --sidebar: #fffcf5;
+  --surface: #fffcf5;
+  --surface-2: #efe9dc;
+  --surface-3: #e3dac8;
+  --line: #d8cfbd;
+  --line-soft: #e6ded0;
+  --text: #141c18;
+  --muted: #55625a;
+  --subtle: #5d6a62;
+  --accent: #b94a2a;
+  --accent-bright: #cf5c38;
+  --accent-strong: #96381c;
+  --accent-text: #fff7f1;
+  --accent-line: #8e3a1f;
+  --pine: #1e4d3f;
+  --mint: #1e4d3f;
+  --cyan: #23566b;
+  --pink: #a02f4c;
+  --gold: #8a6414;
+  --blue: #2b4a6f;
+  --fire-inner: #e9b07a;
+  --display: "Fraunces", "Iowan Old Style", Georgia, serif;
+  --ui: "Instrument Sans", "Inter", system-ui, sans-serif;
+  --heading: var(--display);
+  --body: var(--ui);
+  --sidebar-w: 258px;
+  --radius: 10px;
+  --r-sm: 8px;
+  --r-pill: 999px;
+  --shadow-float: 0 18px 40px rgba(20, 28, 24, 0.16);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #101613;
+  --bg: #101613;
+  --sidebar: #151d19;
+  --surface: #172019;
+  --surface-2: #1e2a22;
+  --surface-3: #27362c;
+  --line: #2f4036;
+  --line-soft: #24312a;
+  --text: #f2ede1;
+  --muted: #aab5aa;
+  --subtle: #93a096;
+  --accent: #e07a52;
+  --accent-bright: #ea8a63;
+  --accent-strong: #f09a77;
+  --accent-text: #22110a;
+  --accent-line: #f0a184;
+  --pine: #7fd3ae;
+  --mint: #7fd3ae;
+  --cyan: #86c7d8;
+  --pink: #f08fab;
+  --gold: #e0b062;
+  --blue: #9dc0e8;
+  --shadow-float: 0 18px 40px rgba(0, 0, 0, 0.5);
+}
+
+/* ------------------------------------------------------------------ base */
+body {
+  background: var(--paper);
+  color: var(--text);
+  font: 400 16px/1.6 var(--ui);
+  letter-spacing: 0.002em;
+}
+h1, h2, h3, .brand {
+  font-family: var(--display);
+  font-weight: 500;
+  letter-spacing: -0.018em;
+}
+h1 { letter-spacing: -0.03em; }
+strong, b { font-weight: 600; }
+small { font-size: 0.82em; color: var(--muted); }
+::selection { background: color-mix(in srgb, var(--accent) 22%, transparent); }
+
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible,
+textarea:focus-visible, [tabindex]:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.loading-screen { background: var(--paper); color: var(--text); font-family: var(--display); font-size: 20px; }
+
+/* --------------------------------------------------------------- chrome */
+.sidebar {
+  background: var(--sidebar);
+  border-right: 1px solid var(--line);
+  padding: 26px 16px 18px;
+}
+.brand {
+  font-size: 27px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  padding: 0 6px;
+  gap: 9px;
+}
+.brand img {
+  width: 30px;
+  height: 30px;
+  border-radius: 7px;
+  box-shadow: none;
+  border: 1px solid var(--line);
+}
+.brand-dot { color: var(--accent); }
+
+.course-switch, .profile-link {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+}
+.course-switch { margin: 26px 0 24px; min-height: 58px; }
+.course-switch:hover, .profile-link:hover { border-color: var(--accent-line); background: var(--surface-2); }
+.course-switch strong, .profile-link strong { font-weight: 600; font-size: 14px; }
+.spain-flag { box-shadow: none; border: 1px solid var(--line); }
+
+.nav-label {
+  color: var(--subtle);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.nav-link {
+  border-radius: var(--r-sm);
+  border: 1px solid transparent;
+  color: var(--muted);
+  font-size: 15px;
+  font-weight: 500;
+  min-height: 46px;
+  padding: 8px 11px;
+}
+.nav-link > .icon { color: var(--subtle); }
+.nav-link:hover { background: var(--surface-2); color: var(--text); }
+.nav-link:hover > .icon { transform: none; }
+.nav-link.active {
+  background: var(--surface-2);
+  border-color: var(--line);
+  color: var(--text);
+  font-weight: 600;
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+.nav-link.active > .icon { color: var(--accent); }
+.profile-link { border-radius: 0 0 var(--r-sm) var(--r-sm); border-top: 1px solid var(--line); }
+.avatar {
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  color: var(--text);
+  border-radius: var(--r-sm);
+  font-family: var(--display);
+  font-weight: 600;
+}
+.avatar.gold-frame { border: 2px solid var(--accent); }
+
+.content { max-width: 1180px; padding: 40px clamp(20px, 3vw, 48px) 72px; }
+.mobile-top { border-bottom: 1px solid var(--line); }
+
+/* -------------------------------------------------------------- headings */
+.eyebrow, .page-title .eyebrow {
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.19em;
+}
+.eyebrow::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+  margin-left: 4px;
+}
+.page-title h1 {
+  font-size: clamp(34px, 4vw, 54px);
+  font-weight: 500;
+  line-height: 1.03;
+  margin-top: 12px;
+}
+.page-title p { margin-top: 10px; color: var(--muted); font-size: 16.5px; max-width: 46ch; }
+.page-title { margin-bottom: 30px; }
+.learn-head { margin-bottom: 32px; gap: 24px; }
+
+/* ----------------------------------------------------------- cards, slabs */
+.card, .feature-card, .tip-card, .detail-card, .vocab-card, .game-card,
+.league-hero, .profile-hero, .practice-hero, .unit-hero, .result-body,
+.reward-box, .tip-example, .inventory-strip, .personal-best, .score-table,
+.calendar, .rank-list, .setting-row, .chest-label {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: none;
+}
+.card { padding: 22px; }
+.card h2, .practice-callout h2 { font-size: 21px; letter-spacing: -0.02em; font-weight: 500; }
+.card h3 { font-size: 18px; font-weight: 500; }
+.card-head { align-items: baseline; }
+.card-head h2 { margin: 0; }
+
+.unit-hero, .practice-hero, .profile-hero, .league-hero, .practice-callout {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.unit-hero { padding: 26px 24px; }
+.unit-kicker, .eyebrow, .nav-label, .node-label {
+  text-transform: uppercase;
+}
+.unit-kicker { font-size: 11px; letter-spacing: 0.19em; color: var(--accent); font-weight: 600; }
+
+/* --------------------------------------------------------------- buttons */
+.btn {
+  border-radius: var(--r-sm);
+  border: 1px solid transparent;
+  font-family: var(--ui);
+  font-weight: 600;
+  font-size: 15.5px;
+  letter-spacing: 0.005em;
+  min-height: 46px;
+  padding: 0 20px;
+  box-shadow: none;
+  transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+}
+.btn.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-text);
+}
+.btn.primary:hover { background: var(--accent-strong); border-color: var(--accent-strong); }
+.btn.secondary {
+  background: transparent;
+  border-color: var(--text);
+  color: var(--text);
+}
+.btn.secondary:hover { background: var(--surface-2); }
+.btn.ghost { background: transparent; border-color: transparent; color: var(--muted); }
+.btn.ghost:hover { color: var(--text); background: var(--surface-2); }
+.btn.danger { background: transparent; border-color: var(--accent); color: var(--accent); }
+.btn[disabled] { opacity: 0.45; }
+.btn .icon { color: currentColor; }
+
+.icon-btn {
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--surface);
+  color: var(--muted);
+}
+.icon-btn:hover { background: var(--surface-2); color: var(--text); border-color: var(--line); }
+.icon-btn.subtle { border: 0; background: transparent; }
+
+.small-link { color: var(--accent); font-weight: 600; font-size: 13px; }
+.small-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+/* ----------------------------------------------------- stats, meters, tags */
+.stat {
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--surface);
+  height: 44px;
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+.stat:hover { border-color: var(--text); transform: none; }
+.stat b { font-weight: 600; }
+.stat.gold .icon { color: var(--accent); }
+
+.meter { height: 6px; border-radius: var(--r-pill); background: var(--surface-3); }
+.meter > span { background: var(--tone, var(--accent)); border-radius: var(--r-pill); }
+
+.week { border-top: 1px solid var(--line-soft); }
+.day-dot { border-radius: 50%; border: 1px solid var(--line); background: transparent; }
+.week-day.today { color: var(--accent); font-weight: 600; }
+.week-day.today .day-dot { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, var(--surface)); }
+.week-day.done .day-dot { color: var(--pine); background: color-mix(in srgb, var(--pine) 12%, var(--surface)); border-color: color-mix(in srgb, var(--pine) 40%, var(--line)); }
+
+.flame-tile {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  color: var(--accent);
+}
+.flame-tile .icon { filter: none; }
+.streak-main strong { font-family: var(--display); font-size: 19px; font-weight: 500; }
+
+.emblem { border-radius: 6px; background: color-mix(in srgb, var(--tone, var(--accent)) 10%, var(--surface)); }
+.quest-row + .quest-row { border-top: 1px solid var(--line-soft); }
+.quest-name { font-weight: 600; font-size: 13px; }
+
+/* ---------------------------------------------------------------- the path */
+.trail-line { stroke: var(--line); stroke-width: 0.7; }
+.node {
+  border: 1.5px solid var(--line);
+  background: var(--surface);
+  color: var(--text);
+  border-radius: 50%;
+  box-shadow: none;
+}
+.node.current {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-text);
+  box-shadow: 0 0 0 6px color-mix(in srgb, var(--accent) 14%, transparent);
+}
+.node.completed { background: var(--pine); border-color: var(--pine); color: var(--accent-text); }
+.node.locked, .node.claimed { background: var(--surface-2); border-color: var(--line); color: var(--subtle); }
+.node.chest { border-radius: 12px; }
+.node.boss { border-radius: 12px; }
+.node-label { font-size: 10.5px; letter-spacing: 0.12em; color: var(--subtle); font-weight: 600; }
+.node-crown { color: var(--gold); }
+
+.start-callout {
+  background: var(--text);
+  color: var(--paper);
+  border-radius: var(--r-pill);
+  border: 0;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  padding: 8px 14px;
+  box-shadow: none;
+}
+.start-callout .icon { color: var(--paper); }
+
+.trail-buddy .pip-bubble, .pip-bubble {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  box-shadow: none;
+  font-family: var(--display);
+  font-size: 17px;
+}
+.pip-bubble small { font-family: var(--ui); font-size: 12.5px; }
+.trail-ornament { color: var(--line); }
+
+.path-unit { border-top: 1px solid var(--line); padding-top: 28px; margin-top: 8px; }
+.path-unit:first-child { border-top: 0; }
+
+/* -------------------------------------------------------------- the lesson */
+.lesson-screen { background: var(--paper); }
+.lesson-top { border-bottom: 1px solid var(--line); }
+.lesson-body { max-width: 720px; }
+.lesson-subhead, .lesson-top .muted { color: var(--muted); font-size: 13px; }
+.lesson-screen h1, .lesson-screen h2, .lesson-body h1, .lesson-body h2 {
+  font-size: clamp(26px, 3.2vw, 34px);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+.lesson-hearts { color: var(--accent); }
+.choice {
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--surface);
+  padding: 15px 18px;
+  font-size: 16.5px;
+  box-shadow: none;
+  transition: border-color 0.14s ease, background 0.14s ease;
+}
+.choice:hover { border-color: var(--text); background: var(--surface); }
+.choice.selected { border-color: var(--text); box-shadow: inset 0 0 0 1px var(--text); }
+.choice.correct, .answer-right { border-color: var(--pine); background: color-mix(in srgb, var(--pine) 10%, var(--surface)); color: var(--text); }
+.choice.wrong, .answer-wrong { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 9%, var(--surface)); color: var(--text); }
+.answer-input {
+  border: 0;
+  border-bottom: 2px solid var(--text);
+  border-radius: 0;
+  background: transparent;
+  font-size: 21px;
+  padding: 10px 2px;
+}
+.answer-input:focus { outline: 0; border-bottom-color: var(--accent); }
+.feedback { border-radius: var(--r-sm); border: 1px solid var(--line); background: var(--surface); }
+.feedback-head { font-family: var(--display); font-size: 20px; }
+.lesson-bottom { border-top: 1px solid var(--line); background: var(--surface); }
+.lesson-bottom-inner { max-width: 720px; }
+
+.spoken-phrase, .karaoke-phrase, .dialogue-line, .transcript {
+  font-family: var(--display);
+  font-size: 19px;
+  line-height: 1.5;
+}
+.audio-btn, .audio-group .btn { border-radius: var(--r-sm); }
+
+/* --------------------------------------------------------------- surfaces */
+.search-field, input[type="search"], input[type="text"], input[type="email"],
+select, textarea {
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--surface);
+  color: var(--text);
+  padding: 10px 13px;
+}
+.search-field:focus, input:focus, select:focus, textarea:focus { border-color: var(--text); }
+.filter-row { gap: 8px; }
+.filter-row .btn, .filter-row button { border-radius: var(--r-pill); }
+
+.vocab-card { padding: 18px; }
+.vocab-card .word, .word-row .word { font-family: var(--display); font-size: 20px; }
+.word-row { border-bottom: 1px solid var(--line-soft); }
+.word-strength .meter { height: 4px; }
+
+.game-card { padding: 20px; }
+.game-card:hover { border-color: var(--text); }
+.game-tag { border: 1px solid var(--line); border-radius: var(--r-pill); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.game-art { background: var(--surface-2); border-radius: var(--r-sm); border: 1px solid var(--line); }
+
+.badge-item { border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--surface); }
+.badge-item.locked, .badge-item.tier-0 { opacity: 0.55; }
+
+.score-table th { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--subtle); font-weight: 600; }
+.score-table td, .score-table th { border-bottom: 1px solid var(--line-soft); }
+.rank-list .you { background: color-mix(in srgb, var(--accent) 8%, var(--surface)); }
+.rank-no { font-variant-numeric: tabular-nums; color: var(--subtle); font-weight: 600; }
+
+.calendar-grid { border-color: var(--line); }
+.calendar-grid > * { border-color: var(--line-soft); }
+
+.setting-row { border-bottom: 1px solid var(--line-soft); padding: 16px 18px; }
+.setting-row strong { font-weight: 600; }
+.switch { border-radius: var(--r-pill); }
+
+.accuracy-chart, .xp-chart { border-color: var(--line); }
+.accuracy-chart > *, .xp-chart > * { border-color: var(--line-soft); }
+
+.hero-copy h1 { font-size: clamp(34px, 4.4vw, 56px); }
+.hero-illustration, .game-art, .monthly-art, .picture { background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--radius); }
+.confetti { display: none; }
+
+/* ------------------------------------------------------------ modal, toast */
+.modal {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--paper);
+  box-shadow: var(--shadow-float);
+  padding: 0;
+}
+.modal-head { border-bottom: 1px solid var(--line); padding: 20px 22px; }
+.modal-head h2 { font-size: 23px; font-weight: 500; }
+.modal-inner { padding: 20px 22px; }
+.modal-text { color: var(--muted); }
+.modal-actions { border-top: 1px solid var(--line); padding: 16px 22px; }
+.modal::backdrop { background: rgba(20, 28, 24, 0.42); }
+.toast {
+  background: var(--text);
+  color: var(--paper);
+  border-radius: var(--r-sm);
+  border: 0;
+  box-shadow: var(--shadow-float);
+  font-size: 14.5px;
+  font-weight: 500;
+}
+.toast .icon { color: var(--accent-bright); }
+
+/* --------------------------------------------------------------- mobile nav */
+.mobile-nav {
+  background: var(--surface);
+  border-top: 1px solid var(--line);
+}
+.mobile-nav a { color: var(--muted); font-size: 11px; font-weight: 500; }
+.mobile-nav a.active { color: var(--accent); }
+.mobile-nav a.active .icon { color: var(--accent); }
+.offline-chip { background: var(--surface); color: var(--accent); border: 1px solid var(--line); }
+
+/* ------------------------------------------------------------------ misc */
+.bare { background: transparent; border: 0; }
+.muted { color: var(--muted); }
+.subtle { color: var(--subtle); }
+.center-actions { gap: 10px; }
+.empty { color: var(--muted); }
+.dialogue-avatar { border: 1px solid var(--line); border-radius: 50%; background: var(--surface); }
+.story-dialogue .dialogue { border-left: 2px solid var(--line); padding-left: 16px; }
+.tile { border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--surface); }
+.tile.selected, .tile.used { border-color: var(--text); background: var(--surface-2); }
+.letter { font-family: var(--display); }
+.memory-card { border-radius: var(--r-sm); border: 1px solid var(--line); }
+.memory-card.flipped, .memory-card.matched { border-color: var(--accent); }
+.race-track { border-color: var(--line); }
+
+@media (max-width: 900px) {
+  .content { padding: 24px 18px 88px; }
+  .page-title h1 { font-size: clamp(30px, 8vw, 40px); }
+  .card { padding: 18px; }
+  .unit-hero { padding: 20px 18px; }
+}
+
+/* Alternate accent: pine instead of terracotta, with contrast kept intact. */
+:root[data-tint="forest"] {
+  --accent: #1e4d3f;
+  --accent-bright: #2a6353;
+  --accent-strong: #16382e;
+  --accent-text: #f4f8f5;
+  --accent-line: #123027;
+}
+:root[data-theme="dark"][data-tint="forest"] {
+  --accent: #7fd3ae;
+  --accent-bright: #93ddbd;
+  --accent-strong: #a8e6ca;
+  --accent-text: #0d1a15;
+  --accent-line: #5fb894;
+}
+
+/* ---------------------------------------------------- flat unit banners */
+/* The unit banners used to be pastel gradients with white type. They become
+   paper panels with an ink rule in the unit's colour, which keeps each unit
+   distinct without a gradient. */
+.practice-callout::after, .node::before { display: none; }
+.unit-hero,
+.unit-hero.theme-2,
+.unit-hero.theme-3,
+.unit-hero.theme-4,
+.unit-hero.theme-5 {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius);
+}
+.unit-hero.theme-2 { border-left-color: var(--gold); }
+.unit-hero.theme-3 { border-left-color: var(--pine); }
+.unit-hero.theme-4 { border-left-color: var(--blue); }
+.unit-hero.theme-5 { border-left-color: var(--pink); }
+.unit-hero h1, .unit-hero h2, .unit-hero h3, .unit-hero strong { color: var(--text); }
+.unit-hero p, .unit-hero small { color: var(--muted); }
+.falling-board { background: repeating-linear-gradient(90deg, var(--line-soft) 0 1px, transparent 1px calc(100% / 3)); }
+
+/* The kicker was a lavender chip with an alpha hex; it is now plain type. */
+.unit-kicker {
+  background: transparent;
+  padding: 0;
+  border-radius: 0;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.19em;
+  color: var(--accent);
+}
+
+/* Small uppercase labels carry the deeper accent so they clear 4.5:1 even on
+   the tinted panels, where the mid accent lands at 4.3. */
+.eyebrow, .page-title .eyebrow, .unit-kicker, .lesson-subhead {
+  color: var(--accent-strong);
+}
+.picture small, .discovery small, .discovery-audio small { color: var(--accent-strong); }

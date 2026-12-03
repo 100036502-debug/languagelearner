@@ -27,7 +27,7 @@ export function mountApp(root=document.getElementById('app'),{renderSurface=(tar
  const mobile=matchMedia('(max-width: 720px)'),deviceTheme=matchMedia('(prefers-color-scheme: dark)');
  const reasonChoices=['For fun','For travel','For family','For work or school'];
  const simplePages={practice:practicePage,quests:questsPage,shop:shopPage,profile:profilePage,settings:settingsPage,leaderboard:leaderboardPage,friends:friendsPage,games:gameHub};
- const applyTheme=()=>{const s=store.get().settings;document.documentElement.dataset.theme=s.theme==='system'?deviceTheme.matches?'dark':'light':s.theme;document.documentElement.dataset.tint=s.tint;document.querySelector('meta[name=theme-color]').setAttribute('content',document.documentElement.dataset.theme==='light'?'#faf8ff':'#151423');};
+ const applyTheme=()=>{const s=store.get().settings;document.documentElement.dataset.theme=s.theme==='system'?deviceTheme.matches?'dark':'light':s.theme;document.documentElement.dataset.tint=s.tint;document.querySelector('meta[name=theme-color]').setAttribute('content',document.documentElement.dataset.theme==='light'?'#f6f1e7':'#101613');};
  const chooseAction=(a)=>Array.from(shell.querySelectorAll('[data-action]')).find(el=>el.dataset.action===a&&!el.disabled);
  const ctx={render,leave,toast,modal,hasModal:()=>dialog.open};
  function render(focus){
